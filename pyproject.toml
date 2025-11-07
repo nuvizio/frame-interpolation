@@ -1,0 +1,28 @@
+[project]
+name = "frame-interpolation"
+version = "0.1.0"
+description = "FILM: Frame Interpolation for Large Motion - High quality frame interpolation neural network"
+readme = "README.md"
+requires-python = ">=3.9,<3.10"
+dependencies = [
+    "tensorflow==2.6.2",
+    "tensorflow-datasets==4.4.0",
+    "tensorflow-addons==0.15.0",
+    "absl-py==0.12.0",
+    "gin-config==0.5.0",
+    "parameterized==0.8.1",
+    "mediapy==1.0.3",
+    "scikit-image==0.19.1",
+    "apache-beam==2.44.0",
+    "google-cloud-bigquery-storage==1.1.0",
+    "natsort==8.1.0",
+    "gdown==4.5.4",
+    "tqdm==4.64.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["datasets", "eval", "losses", "models", "training"]
